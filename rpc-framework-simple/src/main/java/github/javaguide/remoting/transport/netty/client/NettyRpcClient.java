@@ -1,16 +1,12 @@
 package github.javaguide.remoting.transport.netty.client;
 
 
-import github.javaguide.enums.CompressTypeEnum;
-import github.javaguide.enums.SerializationTypeEnum;
-import github.javaguide.enums.ServiceDiscoveryEnum;
+import github.javaguide.enums.*;
 import github.javaguide.extension.ExtensionLoader;
 import github.javaguide.factory.SingletonFactory;
 import github.javaguide.registry.ServiceDiscovery;
 import github.javaguide.remoting.constants.RpcConstants;
-import github.javaguide.remoting.dto.RpcMessage;
-import github.javaguide.remoting.dto.RpcRequest;
-import github.javaguide.remoting.dto.RpcResponse;
+import github.javaguide.remoting.dto.*;
 import github.javaguide.remoting.transport.RpcRequestTransport;
 import github.javaguide.remoting.transport.netty.codec.RpcMessageDecoder;
 import github.javaguide.remoting.transport.netty.codec.RpcMessageEncoder;
@@ -26,9 +22,7 @@ import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 
 import java.net.InetSocketAddress;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
 /**
  * initialize and close Bootstrap object
@@ -81,7 +75,7 @@ public final class NettyRpcClient implements RpcRequestTransport {
         CompletableFuture<Channel> completableFuture = new CompletableFuture<>();
         bootstrap.connect(inetSocketAddress).addListener((ChannelFutureListener) future -> {
             if (future.isSuccess()) {
-                log.info("The client has connected [{}] successful!", inetSocketAddress.toString());
+                log.info("The client has connected [{}] successful!", inetSocketAddress);
                 completableFuture.complete(future.channel());
             } else {
                 throw new IllegalStateException();

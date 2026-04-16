@@ -1,18 +1,11 @@
 package github.javaguide.remoting.transport.netty.server;
 
-import github.javaguide.enums.CompressTypeEnum;
-import github.javaguide.enums.RpcResponseCodeEnum;
-import github.javaguide.enums.SerializationTypeEnum;
+import github.javaguide.enums.*;
 import github.javaguide.factory.SingletonFactory;
 import github.javaguide.remoting.constants.RpcConstants;
-import github.javaguide.remoting.dto.RpcMessage;
-import github.javaguide.remoting.dto.RpcRequest;
-import github.javaguide.remoting.dto.RpcResponse;
+import github.javaguide.remoting.dto.*;
 import github.javaguide.remoting.handler.RpcRequestHandler;
-import io.netty.channel.ChannelFutureListener;
-import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelInboundHandlerAdapter;
-import io.netty.channel.SimpleChannelInboundHandler;
+import io.netty.channel.*;
 import io.netty.handler.timeout.IdleState;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.util.ReferenceCountUtil;
@@ -52,7 +45,7 @@ public class NettyRpcServerHandler extends ChannelInboundHandlerAdapter {
                     RpcRequest rpcRequest = (RpcRequest) ((RpcMessage) msg).getData();
                     // Execute the target method (the method the client needs to execute) and return the method result
                     Object result = rpcRequestHandler.handle(rpcRequest);
-                    log.info(String.format("server get result: %s", result.toString()));
+                    log.info(String.format("server get result: %s", result));
                     rpcMessage.setMessageType(RpcConstants.RESPONSE_TYPE);
                     if (ctx.channel().isActive() && ctx.channel().isWritable()) {
                         RpcResponse<Object> rpcResponse = RpcResponse.success(result, rpcRequest.getRequestId());

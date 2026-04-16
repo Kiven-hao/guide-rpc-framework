@@ -2,9 +2,7 @@ package github.javaguide.compress.gzip;
 
 import github.javaguide.compress.Compress;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
