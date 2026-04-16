@@ -3,9 +3,7 @@ package github.javaguide.utils.concurrent.threadpool;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
 /**
  * 线程池自定义配置类，可自行根据业务场景修改配置参数。
